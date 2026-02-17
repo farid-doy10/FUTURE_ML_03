@@ -1,0 +1,27 @@
+Resume Scoring Definition
+
+Role keyword: data analyst
+Job profile source: Monster job postings (top 25 postings matching the keyword; longer postings preferred)
+
+Each resume receives a FINAL SCORE using three components:
+
+1) Similarity Score (TF-IDF cosine similarity)   weight = 0.65
+   - Measures how closely resume text matches the job profile text.
+
+2) Skill Overlap (matched_job_skills / job_skills) weight = 0.25
+   - Skills are extracted from both resume and job profile using phrase matching.
+   - overlap = (# job skills present in resume) / (# job skills identified in job profile)
+
+3) Must-have Coverage (role specific)             weight = 0.10
+   - Must-have skills for this role: ['sql', 'excel', 'data visualization']
+   - must_have_hit = (# must-have skills present) / (total must-have skills)
+
+FINAL SCORE = 0.65 * similarity_score + 0.25 * skill_overlap + 0.10 * must_have_hit
+
+Ranking interpretation:
+- Higher similarity score increases rank (closer content match to job profile)
+- Higher skill overlap increases rank (more required skills present)
+- Higher must-have coverage increases rank (core requirements met)
+
+Skill gap reporting:
+- missing_skills = (job_skills - resume_skills)
