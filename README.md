@@ -1,4 +1,4 @@
-# FUTURE_ML_03 — Resume / Candidate Screening System (Task 3)
+# Resume / Candidate Screening System 
 
 This project implements a practical resume screening workflow using NLP + ML to:
 - screen resumes for a target job role
